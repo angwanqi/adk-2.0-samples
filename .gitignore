@@ -1,0 +1,10 @@
+.venv/
+venv/
+.env
+__pycache__/
+*.pyc
+*.pyo
+.adk/
+.claude/
+.DS_Store
+*.egg-info/

@@ -6,10 +6,8 @@ A collection of agents built with [Google's Agent Development Kit (ADK) 2.0](htt
 
 | Folder | What it shows |
 |---|---|
-| `travel_concierge` | Interactive itinerary builder with HITL refinement loop (`RequestInput`) |
 | `customer_support` | Static graph workflow: classifier → router → one-shot specialist |
-| `support_with_review` | Static graph + HITL approval step (APPROVE / EDIT / REJECT branches) |
-| `dynamic_code` | Dynamic workflow: code generation → lint → fix loop via `ctx.run_node()` |
+| `customer_support_hitl` | Static graph + HITL approval step (APPROVE / EDIT / REJECT branches) |
 | `number_game` | Dynamic workflow: LLM does binary search until it guesses the secret |
 
 ## Prerequisites
@@ -34,7 +32,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 # 4. Configure auth — copy each agent's .env.example to .env and fill in
-for d in customer_support dynamic_code number_game support_with_review travel_concierge; do
+for d in customer_support customer_support_hitl number_game; do
   cp "$d/.env.example" "$d/.env"
 done
 # Then edit each .env: set GOOGLE_CLOUD_PROJECT to your GCP project,
@@ -65,23 +63,6 @@ Open the printed URL (usually http://localhost:8000), pick an agent from the dro
 
 ## Sample prompts
 
-### `travel_concierge`
-Interactive workflow that builds a travel itinerary and lets you refine it.
-
-**Phase 1 — initial input:**
-```
-Lisbon, 28, love live music and rooftop bars, 3 days
-```
-```
-Bangkok
-```
-
-**Phase 2 — feedback on the itinerary:**
-- To refine: `Drop the temple tour, add live jazz at night`
-- To exit: `looks good`, `perfect`, `done`, or `exit`
-
----
-
 ### `customer_support`
 Classifies the user message, routes to one of three specialist handlers, each gives a brief acknowledgement and a ticket ID.
 
@@ -100,7 +81,7 @@ Where is my order #98231? It's been 2 weeks
 
 ---
 
-### `support_with_review`
+### `customer_support_hitl`
 Same routing pattern plus a human approval gate before the response is "sent".
 
 1. Send any of the prompts above to trigger a draft.
@@ -108,20 +89,6 @@ Same routing pattern plus a human approval gate before the response is "sent".
    - `APPROVE` → marks as sent
    - `REJECT` → escalates to a senior agent
    - Any edit notes (e.g. `Add a sentence offering 10% off for the delay`) → reviser rewrites, then sends
-
----
-
-### `dynamic_code`
-Generates Python code, syntax-checks it with `ast.parse()`, and loops with a fixer agent until clean (max 3 iterations).
-
-**Clean first time:**
-```
-Write a function that returns the nth Fibonacci number
-```
-**Often triggers the fix loop:**
-```
-Write a complex regex parser for ISO 8601 dates with full error reporting
-```
 
 ---
 

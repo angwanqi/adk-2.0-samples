@@ -113,7 +113,7 @@ async def escalate(node_input):
 
 
 root_agent = Workflow(
-    name="support_with_human_review",
+    name="customer_support_hitl",
     rerun_on_resume=True,
     edges=[
         ("START", capture_query, classifier, router, {
